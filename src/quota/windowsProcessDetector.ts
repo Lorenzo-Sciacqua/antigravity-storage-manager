@@ -30,7 +30,7 @@ export class WindowsProcessDetector implements IPlatformStrategy {
             const procNameNoExt = processName.replace(/\.exe$/i, '');
             const script = this.buildPowerShellProcessScript(procNameNoExt);
             const encoded = Buffer.from(script, 'utf16le').toString('base64');
-            return `${psPath} -NoProfile -EncodedCommand ${encoded}`;
+            return `${psPath} -NoProfile -WindowStyle Hidden -EncodedCommand ${encoded}`;
         } else {
             return `${WindowsProcessDetector.WMIC_PATH} process where "name='${processName}'" get ProcessId,CommandLine /format:list`;
         }
@@ -42,7 +42,7 @@ export class WindowsProcessDetector implements IPlatformStrategy {
             const psPath = SafePowerShellPath.getSafePath().replace(/"/g, '');
             const procNameNoExt = processName.replace(/\.exe$/i, '');
             const script = this.buildPowerShellProcessScript(procNameNoExt);
-            return { file: psPath, args: ['-NoProfile', '-Command', script] };
+            return { file: psPath, args: ['-NoProfile', '-WindowStyle', 'Hidden', '-Command', script] };
         }
         return undefined;
     }

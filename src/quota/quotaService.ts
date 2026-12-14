@@ -375,7 +375,12 @@ export async function fetchQuotaViaAgyCli(baseSnapshot?: QuotaSnapshot): Promise
         {
             timeout: 20000,
             windowsHide: true,
-            maxBuffer: 2 * 1024 * 1024
+            maxBuffer: 2 * 1024 * 1024,
+            env: {
+                ...process.env,
+                // Prevent agy.exe from spawning a detached --bg-updater console window on Windows
+                AGY_CLI_DISABLE_AUTO_UPDATE: 'true'
+            }
         }
     );
 

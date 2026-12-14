@@ -86,6 +86,15 @@ describe('Process Detectors (agy & language_server)', () => {
                 csrfToken: '12345678-1234-1234-1234-1234567890ab'
             });
         });
+
+        test('hides PowerShell window in process list commands', () => {
+            const parts = detector.getProcessListCommandParts('agy.exe');
+            expect(parts).toBeDefined();
+            expect(parts?.args).toEqual(expect.arrayContaining(['-NoProfile', '-WindowStyle', 'Hidden', '-Command']));
+
+            const command = detector.getProcessListCommand('agy.exe');
+            expect(command).toContain('-WindowStyle Hidden');
+        });
     });
 
     describe('UnixProcessDetector', () => {

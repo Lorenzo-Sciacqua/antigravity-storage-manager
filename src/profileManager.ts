@@ -553,7 +553,7 @@ export class ProfileManager {
             }
 
             // eslint-disable-next-line @typescript-eslint/no-require-imports
-            require('child_process').exec(cmd, (err: any) => {
+            require('child_process').exec(cmd, { windowsHide: true }, (err: any) => {
                 // Ignore errors (process might not be running)
                 if (err) {
                     console.log('Antigravity process kill result:', err.message);

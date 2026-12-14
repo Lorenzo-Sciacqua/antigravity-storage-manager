@@ -93,11 +93,11 @@ export class ProcessPortDetector {
                 const parts = this.platformStrategy.getProcessListCommandParts?.(this.processName);
                 if (parts) {
                     // Direct call via execFile — bypasses cmd.exe, no quoting issues
-                    const result = await execFileAsync(parts.file, parts.args, { timeout: 15000 });
+                    const result = await execFileAsync(parts.file, parts.args, { timeout: 15000, windowsHide: true });
                     stdout = result.stdout;
                 } else {
                     const command = this.platformStrategy.getProcessListCommand(this.processName);
-                    const result = await execAsync(command, { timeout: 15000 });
+                    const result = await execAsync(command, { timeout: 15000, windowsHide: true });
                     stdout = result.stdout;
                 }
 
@@ -114,11 +114,11 @@ export class ProcessPortDetector {
                             let altStdout: string;
                             const altParts = this.platformStrategy.getProcessListCommandParts?.(altName);
                             if (altParts) {
-                                const altResult = await execFileAsync(altParts.file, altParts.args, { timeout: 15000 });
+                                const altResult = await execFileAsync(altParts.file, altParts.args, { timeout: 15000, windowsHide: true });
                                 altStdout = altResult.stdout;
                             } else {
                                 const altCommand = this.platformStrategy.getProcessListCommand(altName);
-                                const altResult = await execAsync(altCommand, { timeout: 15000 });
+                                const altResult = await execAsync(altCommand, { timeout: 15000, windowsHide: true });
                                 altStdout = altResult.stdout;
                             }
                             console.log('PortDetector', `Fallback '${altName}' stdout (${altStdout.length} chars): ${this.redactSensitive(altStdout.substring(0, 500))}`);
@@ -235,14 +235,14 @@ export class ProcessPortDetector {
             let stdout = '';
 
             try {
-                const result = await execAsync(command, { timeout: 3000 });
+                const result = await execAsync(command, { timeout: 3000, windowsHide: true });
                 stdout = result.stdout;
             } catch (error) {
                 // Try fallback if available
                 if (this.platformStrategy.getFallbackPortListCommand) {
                     console.warn('PortDetector', `Primary command failed, trying fallback... (${error})`);
                     const fallbackCmd = this.platformStrategy.getFallbackPortListCommand(pid);
-                    const result = await execAsync(fallbackCmd, { timeout: 3000 });
+                    const result = await execAsync(fallbackCmd, { timeout: 3000, windowsHide: true });
                     stdout = result.stdout;
                 } else {
                     throw error;
